@@ -1,0 +1,13 @@
+apiVersion: backstage.io/v1alpha1
+kind: Component
+metadata:
+  name: test-action
+  description: Node app that displays time - named test-action
+  annotations:
+    github.com/project-slug: BackstageSSPPoC/test-action
+    backstage.io/kubernetes-id: test-action
+
+spec:
+  type: service
+  owner: group:default/development
+  lifecycle: experimental

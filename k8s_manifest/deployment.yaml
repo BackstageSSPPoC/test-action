@@ -1,0 +1,23 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: test-action
+  labels:
+    backstage.io/kubernetes-id: test-action
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: test-action
+  template:
+    metadata:
+      labels:
+        app: test-action
+        backstage.io/kubernetes-id: test-action
+    spec:
+      containers:
+        - name: test-action
+          image: ghcr.io/backstagessppoc/test-action:latest
+          imagePullPolicy: Always
+          ports:
+            - containerPort: 3000
